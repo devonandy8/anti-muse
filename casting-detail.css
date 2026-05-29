@@ -1,0 +1,439 @@
+/* ==========================================================
+   ANTI MUSE ARCHITECTURAL CASTING DETAILED CORE
+   ========================================================== */
+
+/* Layout Baseline Setup */
+.editorial-detail-bg {
+  background-color: #fcfcfc;
+}
+
+/* --- VIEWPORT 1: Asymmetric Header Matrix --- */
+.briefing-hero-node {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 80px 0 40px 0;
+  border-bottom: 2px solid var(--text-dark, #111);
+  gap: 40px;
+}
+
+.hero-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 75%;
+}
+
+.brand-context-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta-brand-label {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--text-dark, #111);
+}
+
+.meta-type-label {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: var(--text-muted, #777);
+}
+
+.accent-separator {
+  font-size: 0.65rem;
+  color: var(--text-muted, #999);
+}
+
+.briefing-display-title {
+  font-size: clamp(2.5rem, 5vw, 4rem) !important;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Structural Hard-edged Badge Components */
+.hero-status-pillbox {
+  padding-bottom: 10px;
+}
+
+.status-architectural-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 6px 16px;
+  border: 1px solid var(--text-dark, #111);
+  white-space: nowrap;
+}
+
+.status-architectural-badge.active {
+  background-color: var(--text-dark, #111);
+  color: var(--bg-white, #fff);
+}
+
+.status-architectural-badge.closing {
+  border-color: #c2410c;
+  color: #c2410c;
+}
+
+/* --- VIEWPORT 2 & 3: Master Double Column Framework --- */
+.briefing-split-workspace {
+  display: grid;
+  grid-template-columns: 7.5fr 4.5fr; /* Print Media Asymmetry Specification */
+  gap: var(--space-grid, 60px);
+  padding: 60px 0 120px 0;
+}
+
+/* --- Left Column Core Elements --- */
+.workspace-primary-core {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.briefing-narrative-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-structural-heading {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h3, 1.4rem);
+  font-weight: 400;
+  color: var(--text-dark, #111);
+  border-bottom: 1px solid var(--text-dark, #111);
+  padding-bottom: 8px;
+  margin: 0;
+}
+
+.narrative-body-paragraph {
+  font-size: calc(var(--fs-body, 1rem) * 1.05);
+  color: #333;
+  line-height: 1.75;
+  margin: 0;
+  text-align: justify;
+}
+
+.directive-highlight {
+  font-style: italic;
+  border-left: 3px solid var(--text-dark, #111);
+  padding-left: 24px;
+  color: #444;
+}
+
+/* Fine-Lined Technical Bullet Chains */
+.editorial-bullet-track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.editorial-bullet-track li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.bullet-marker {
+  font-size: 0.55rem;
+  color: var(--text-dark, #111);
+  margin-top: 6px;
+}
+
+.bullet-content-text {
+  font-size: var(--fs-body, 1rem);
+  line-height: 1.6;
+  margin: 0;
+  color: #333;
+}
+
+/* Structural Strips for Roles Breakdown */
+.placements-architectural-stack {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color, #e0e0e0);
+  background-color: var(--bg-white, #fff);
+}
+
+.placement-row-strip {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 30px;
+  padding: 30px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  align-items: flex-start;
+}
+
+.placement-row-strip:last-child {
+  border-bottom: none;
+}
+
+.placement-meta-left {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.placement-index {
+  font-family: var(--font-serif, serif);
+  font-size: 1.1rem;
+  color: var(--text-muted, #888);
+  font-weight: 400;
+}
+
+.placement-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.placement-role-title {
+  font-size: var(--fs-h3, 1.2rem);
+  font-weight: 700;
+  color: var(--text-dark, #111);
+  margin: 0;
+}
+
+.placement-volume-tag {
+  font-size: var(--fs-meta, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #777);
+  font-weight: 600;
+}
+
+.placement-narrative-brief {
+  font-size: calc(var(--fs-body, 1rem) * 0.95);
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Call To Action Panel Node */
+.briefing-deployment-cta {
+  margin-top: 20px;
+}
+
+.cta-inner-card {
+  background-color: var(--text-dark, #111);
+  color: var(--bg-white, #fff);
+  padding: 50px;
+  border-radius: 0;
+}
+
+.cta-meta-tag {
+  font-size: var(--fs-meta, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #999;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.cta-heading {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h2, 1.8rem);
+  font-weight: 400;
+  margin: 0 0 15px 0;
+  letter-spacing: -0.01em;
+}
+
+.cta-text {
+  font-size: var(--fs-body, 1rem);
+  line-height: 1.6;
+  color: #ccc;
+  margin: 0 0 35px 0;
+}
+
+.prestige-activation-trigger {
+  display: inline-block;
+  background-color: var(--bg-white, #fff);
+  color: var(--text-dark, #111);
+  text-decoration: none;
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 16px 36px;
+  border: 1px solid var(--bg-white, #fff);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.prestige-activation-trigger:hover {
+  background-color: transparent;
+  color: var(--bg-white, #fff);
+}
+
+/* --- Right Column Sidebar Elements --- */
+.workspace-metrics-sidebar {
+  position: relative;
+}
+
+.sidebar-sticky-engine {
+  position: sticky;
+  top: 40px; /* Aligns comfortably to scroll bounds workspace viewports */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.metric-block-container {
+  background-color: var(--bg-white, #fff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  padding: 35px;
+}
+
+.sidebar-block-title {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--text-dark, #111);
+  margin: 0 0 25px 0;
+  border-bottom: 1px solid var(--text-dark, #111);
+  padding-bottom: 10px;
+}
+
+/* Geometric Minimal Spec Metric Units */
+.matrix-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.matrix-spec-cell:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.matrix-spec-cell:first-of-type {
+  padding-top: 0;
+}
+
+.cell-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--text-muted, #888);
+}
+
+.cell-value {
+  font-size: var(--fs-body, 1rem);
+  color: var(--text-dark, #111);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.currency-highlight {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h2, 1.6rem);
+  font-weight: 400;
+}
+
+.timeline-highlight {
+  font-weight: 700;
+}
+
+/* Interior Navigation Component Utilities */
+.routing-utility-box {
+  background-color: #fafafa;
+}
+
+.utility-title {
+  font-size: var(--fs-meta, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #777);
+  margin: 0 0 15px 0;
+}
+
+.utility-links-track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editorial-utility-link {
+  font-size: calc(var(--fs-meta, 0.75rem) * 1.05);
+  color: var(--text-dark, #111);
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  display: inline-block;
+}
+
+.editorial-utility-link:hover {
+  opacity: 0.5;
+  transform: translateX(3px);
+}
+
+/* ==========================================================
+   FLUID RESPONSIVE VIEWPORT BREAKPOINT CONFIGURATION
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .briefing-split-workspace {
+    grid-template-columns: 1fr; /* Force linear single-column collapse flow */
+    gap: 50px;
+  }
+
+  .sidebar-sticky-engine {
+    position: static; /* Clear sticky parameters for continuous flow layout */
+  }
+}
+
+@media (max-width: 768px) {
+  .briefing-hero-node {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 50px 0 30px 0;
+  }
+
+  .hero-title-stack {
+    max-width: 100%;
+  }
+
+  .placement-row-strip {
+    grid-template-columns: 1fr; /* Stack interior role details */
+    gap: 15px;
+    padding: 25px;
+  }
+
+  .cta-inner-card {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .briefing-display-title {
+    font-size: 1.85rem !important;
+  }
+
+  .currency-highlight {
+    font-size: 1.4rem;
+  }
+
+  .metric-block-container {
+    padding: 25px;
+  }
+}

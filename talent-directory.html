@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talent Directory — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="talent-directory.css" />
+  </head>
+  <body>
+    <div class="top-ticker">
+      <div class="ticker-stream">
+        <div class="ticker-phrase">
+          Discover Top Talent <span class="ticker-icon">✦</span> Verified
+          Professionals Worldwide
+        </div>
+        <div class="ticker-phrase">
+          Discover Top Talent <span class="ticker-icon">✦</span> Verified
+          Professionals Worldwide
+        </div>
+        <div class="ticker-phrase">
+          Discover Top Talent <span class="ticker-icon">✦</span> Verified
+          Professionals Worldwide
+        </div>
+      </div>
+    </div>
+
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">Anti Muse LLC.</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html">Brands</a>
+          <a href="castings.html">Castings</a>
+          <a href="apply.html">Apply</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="nav-search-bar">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="directorySearch"
+            placeholder="Search talents..."
+          />
+        </div>
+      </div>
+    </nav>
+
+    <section class="editorial-section">
+      <div class="editorial-container">
+        <header class="directory-hero-header">
+          <span class="section-label">Global Curations</span>
+          <h1 class="serif-title directory-main-title">Talent Roster</h1>
+        </header>
+
+        <div class="directory-filter-controls">
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="experienceFilter">Tier</label>
+              <select class="filter-select" id="experienceFilter">
+                <option value="">All Tiers</option>
+                <option value="Emerging">Emerging</option>
+                <option value="Professional">Professional</option>
+                <option value="Established">Established</option>
+                <option value="Elite">Elite</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="locationFilter">Placement Hub</label>
+              <select class="filter-select" id="locationFilter">
+                <option value="">All Locations</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="specialtyFilter">Specialization</label>
+              <select class="filter-select" id="specialtyFilter">
+                <option value="">All Focuses</option>
+                <option value="Editorial">Editorial</option>
+                <option value="Runway">Runway</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Beauty">Beauty</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="talent-grid-container" id="talentGrid"></div>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container">
+        <div class="footer-grid-tree">
+          <div>
+            <div class="footer-corporate-brand">ANTI MUSE</div>
+            <p
+              style="
+                line-height: 1.7;
+                font-size: var(--fs-body);
+                max-width: 320px;
+              "
+            >
+              Global talent sourcing and representation connecting brands with
+              vetted international models and creators.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Explore</h4>
+            <div class="footer-links-list">
+              <a href="talent-directory.html">Talent Directory</a>
+              <a href="brands.html">Brands</a>
+              <a href="castings.html">Castings</a>
+              <a href="booking.html">Booking</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Talent</h4>
+            <div class="footer-links-list">
+              <a href="apply.html">Apply</a>
+              <a href="castings.html">Open Opportunities</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Brands</h4>
+            <div class="footer-links-list">
+              <a href="booking.html">Request Talent</a>
+              <a href="brands.html">Portfolio</a>
+              <a href="contact.html">Get in Touch</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Company</h4>
+            <div class="footer-links-list">
+              <a href="about.html">About</a>
+              <a href="contact.html">Contact</a>
+              <a href="#">Privacy</a>
+              <a href="#">Terms</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-baseline-strip">
+          <div>All content Copyright &copy; ANTI MUSE 2026.</div>
+          <div
+            style="
+              color: var(--text-light);
+              font-weight: 700;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+            "
+          >
+            Your trusted global talent collective.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let allModels = [];
+
+      async function loadData() {
+        try {
+          const response = await fetch("mock-data.json");
+          const data = await response.json();
+          allModels = data.models || [];
+          populateFilters();
+          renderTalents(allModels);
+        } catch (error) {
+          console.error("Error parsing roster database data:", error);
+        }
+      }
+
+      function populateFilters() {
+        const locationFilter = document.getElementById("locationFilter");
+        const locations = [...new Set(allModels.map((m) => m.location))];
+
+        locations.sort().forEach((loc) => {
+          const option = document.createElement("option");
+          option.value = loc;
+          option.textContent = loc;
+          locationFilter.appendChild(option);
+        });
+      }
+
+      function renderTalents(models) {
+        const grid = document.getElementById("talentGrid");
+        grid.innerHTML = "";
+
+        if (models.length === 0) {
+          grid.innerHTML = `
+            <div class="directory-empty-state">
+              <p>No portfolios match the selected refinement matrix criteria.</p>
+            </div>
+          `;
+          return;
+        }
+
+        models.forEach((model) => {
+          const card = document.createElement("a");
+          card.href = `talent-detail.html?id=${model.id}`;
+          card.className = "talent-card";
+
+          card.innerHTML = `
+            <div class="talent-image-box">
+              <img src="${model.image}" alt="Identity portfolio capture for ${model.name}" loading="lazy" />
+              <div class="talent-action-indicator">
+                <span class="indicator-text">View Profile</span>
+                <span class="indicator-arrow">&rarr;</span>
+              </div>
+            </div>
+            <div class="talent-card-meta">
+              <div class="meta-primary-row">
+                <h3 class="talent-name">${model.name}</h3>
+                <span class="talent-tier-badge">${model.experience}</span>
+              </div>
+              <div class="meta-secondary-row">
+                <p class="talent-role">${model.role}</p>
+                <p class="talent-location">${model.location}</p>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function applyFilters() {
+        const experience = document.getElementById("experienceFilter").value;
+        const location = document.getElementById("locationFilter").value;
+        const specialty = document.getElementById("specialtyFilter").value;
+        const searchQuery = document
+          .getElementById("directorySearch")
+          .value.toLowerCase();
+
+        let filtered = allModels.filter((model) => {
+          const expMatch = !experience || model.experience === experience;
+          const locMatch = !location || model.location === location;
+          const specMatch =
+            !specialty ||
+            (model.specialties && model.specialties.includes(specialty));
+          const searchMatch =
+            !searchQuery ||
+            model.name.toLowerCase().includes(searchQuery) ||
+            model.role.toLowerCase().includes(searchQuery);
+          return expMatch && locMatch && specMatch && searchMatch;
+        });
+
+        renderTalents(filtered);
+      }
+
+      // Event listeners for active evaluation changes
+      document
+        .getElementById("experienceFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("locationFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("specialtyFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("directorySearch")
+        .addEventListener("input", applyFilters);
+
+      window.addEventListener("DOMContentLoaded", loadData);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casting Briefing — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="casting-detail.css" />
+  </head>
+  <body class="editorial-detail-bg">
+    <div class="top-ticker">
+      <div class="ticker-stream">
+        <div class="ticker-phrase">
+          Active Opportunities <span class="ticker-icon">✦</span> Secure
+          Representative Placement
+        </div>
+        <div class="ticker-phrase">
+          Active Opportunities <span class="ticker-icon">✦</span> Secure
+          Representative Placement
+        </div>
+      </div>
+    </div>
+
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">Anti Muse LLC.</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html">Brands</a>
+          <a href="castings.html" class="active-nav-link">Castings</a>
+          <a href="apply.html">Apply</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="nav-search-bar">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" cy="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Search parameters..." />
+        </div>
+      </div>
+    </nav>
+
+    <main class="editorial-container" id="castingDetail"></main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container">
+        <div class="footer-grid-tree">
+          <div>
+            <div class="footer-corporate-brand">ANTI MUSE</div>
+            <p
+              style="
+                line-height: 1.7;
+                font-size: var(--fs-body);
+                max-width: 320px;
+              "
+            >
+              Global talent sourcing and representation connecting brands with
+              vetted international models and creators.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Explore</h4>
+            <div class="footer-links-list">
+              <a href="talent-directory.html">Talent Directory</a>
+              <a href="brands.html">Brands</a>
+              <a href="castings.html">Castings</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Talent</h4>
+            <div class="footer-links-list">
+              <a href="apply.html">Apply Node</a>
+              <a href="castings.html">Open Briefs</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Company</h4>
+            <div class="footer-links-list">
+              <a href="about.html">About</a>
+              <a href="#">Privacy Matrix</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-baseline-strip">
+          <div>All content Copyright &copy; ANTI MUSE 2026.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let allCastings = [];
+
+      async function loadData() {
+        try {
+          const response = await fetch("mock-data.json");
+          const data = await response.json();
+          allCastings = data.castings || [];
+
+          // 1. Extract the ID parameter string from the browser URL window
+          const castingId = new URLSearchParams(window.location.search).get(
+            "id",
+          );
+
+          if (castingId) {
+            // 2. FIX: Use loose equality (==) instead of strict parsing.
+            // This ensures that whether your JSON ID is a number (1) or a string ("1"), it matches cleanly.
+            const casting = allCastings.find((c) => c.id == castingId);
+
+            if (casting) {
+              renderCastingDetail(casting);
+            } else {
+              renderNotFoundError("Briefing ID not found in active pipeline.");
+            }
+          } else {
+            renderNotFoundError("No dynamic routing token provided.");
+          }
+        } catch (error) {
+          console.error(
+            "Failure parsing technical assignment parameters:",
+            error,
+          );
+          renderNotFoundError("System error accessing data engine.");
+        }
+      }
+
+      // Helper function to handle fallback display states if someone visits the page directly without clicking a card
+      function renderNotFoundError(message) {
+        const detailDiv = document.getElementById("castingDetail");
+        detailDiv.innerHTML = `
+    <header class="briefing-hero-node" style="border-bottom: 1px solid #111; padding: 100px 0;">
+      <div class="hero-title-stack">
+        <div class="brand-context-strip">
+          <span class="meta-brand-label">System Alert</span>
+        </div>
+        <h1 class="serif-title briefing-display-title">404 — Assignment Unavailable</h1>
+        <p class="narrative-body-paragraph" style="margin-top: 20px; color: #666;">${message}</p>
+        <div style="margin-top: 40px;">
+          <a href="castings.html" class="prestige-activation-trigger" style="background: #111; color: #fff;">&larr; Return to Open Briefings</a>
+        </div>
+      </div>
+    </header>
+  `;
+      }
+
+      function renderCastingDetail(casting) {
+        const detailDiv = document.getElementById("castingDetail");
+
+        const deadlineFormatted = new Date(casting.deadline).toLocaleDateString(
+          "en-US",
+          {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          },
+        );
+
+        // Industry baseline metrics mapping with defaults to prevent template fragmentation
+        const usageRights =
+          casting.usage ||
+          "Global Editorial Campaign / Digital + Print Node (12 Month Buyout)";
+        const productionDates =
+          casting.production_dates || "July 14 — July 19, 2026";
+        const creativeDirection =
+          casting.creative_direction ||
+          "High-contrast architectural minimalism. Wardrobe details emphasize heavy textiles, structured raw canvas shapes, and asymmetrical silhouettes.";
+
+        detailDiv.innerHTML = `
+        <header class="briefing-hero-node">
+          <div class="hero-title-stack">
+            <div class="brand-context-strip">
+              <span class="meta-brand-label">${casting.brand}</span>
+              <span class="accent-separator">✦</span>
+              <span class="meta-type-label">${casting.type} Allocation</span>
+            </div>
+            <h1 class="serif-title briefing-display-title">${casting.title}</h1>
+          </div>
+          <div class="hero-status-pillbox">
+            <span class="status-architectural-badge ${casting.status.toLowerCase()}">${casting.status}</span>
+          </div>
+        </header>
+
+        <div class="briefing-split-workspace">
+          
+          <div class="workspace-primary-core">
+            
+            <section class="briefing-narrative-section">
+              <h2 class="section-structural-heading">Project Scope & Directives</h2>
+              <p class="narrative-body-paragraph">${casting.description}</p>
+            </section>
+
+            <section class="briefing-narrative-section">
+              <h2 class="section-structural-heading">Creative Styling Direction</h2>
+              <p class="narrative-body-paragraph directive-highlight">${creativeDirection}</p>
+            </section>
+
+            <section class="briefing-narrative-section">
+              <h2 class="section-structural-heading">Mandatory Selection Metrics</h2>
+              <ul class="editorial-bullet-track">
+                ${
+                  casting.requirements
+                    ? casting.requirements
+                        .map(
+                          (req) => `
+                  <li>
+                    <span class="bullet-marker">■</span>
+                    <p class="bullet-content-text">${req}</p>
+                  </li>
+                `,
+                        )
+                        .join("")
+                    : "<li>Profile tracking records match standard specifications.</li>"
+                }
+              </ul>
+            </section>
+
+            <section class="briefing-narrative-section">
+              <h2 class="section-structural-heading">Open Deployment Placements</h2>
+              <div class="placements-architectural-stack">
+                ${
+                  casting.positions
+                    ? casting.positions
+                        .map(
+                          (pos, idx) => `
+                  <div class="placement-row-strip">
+                    <div class="placement-meta-left">
+                      <span class="placement-index">0${idx + 1}</span>
+                      <div class="placement-title-group">
+                        <h3 class="placement-role-title">${pos.title}</h3>
+                        <span class="placement-volume-tag">${pos.count} Position${pos.count !== 1 ? "s" : ""} Open</span>
+                      </div>
+                    </div>
+                    <p class="placement-narrative-brief">${pos.description}</p>
+                  </div>
+                `,
+                        )
+                        .join("")
+                    : "<p>Direct individual assignments tracking only.</p>"
+                }
+              </div>
+            </section>
+
+            <section class="briefing-deployment-cta">
+              <div class="cta-inner-card">
+                <span class="cta-meta-tag">Secure Portal Sourcing</span>
+                <h2 class="cta-heading">Initiate Application Processing Matrix</h2>
+                <p class="cta-text">
+                  Submitting transfers your validated model credentials directly into this specific assignment tracking queue. Ensure statistics profiles match before pipeline activation.
+                </p>
+                <a href="apply.html?autoPopulate=true&castingId=${casting.id}&jobTitle=${encodeURIComponent(casting.title)}" class="prestige-activation-trigger">
+                  Submit Electronic Portfolio &rarr;
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <aside class="workspace-metrics-sidebar">
+            <div class="sidebar-sticky-engine">
+              
+              <div class="metric-block-container">
+                <h3 class="sidebar-block-title">Technical Parameters</h3>
+                
+                <div class="matrix-spec-cell">
+                  <span class="cell-label">Financial Allocation</span>
+                  <span class="cell-value currency-highlight">${casting.budget}</span>
+                </div>
+
+                <div class="matrix-spec-cell">
+                  <span class="cell-label">Usage / IP Licensing</span>
+                  <span class="cell-value">${usageRights}</span>
+                </div>
+
+                <div class="matrix-spec-cell">
+                  <span class="cell-label">Production Windows</span>
+                  <span class="cell-value">${productionDates}</span>
+                </div>
+
+                <div class="matrix-spec-cell">
+                  <span class="cell-label">Geographic Target Node</span>
+                  <span class="cell-value">${casting.location}</span>
+                </div>
+
+                <div class="matrix-spec-cell">
+                  <span class="cell-label">Closing Deadline</span>
+                  <span class="cell-value timeline-highlight">${deadlineFormatted}</span>
+                </div>
+              </div>
+
+              <div class="metric-block-container routing-utility-box">
+                <h4 class="utility-title">Structural Indexes</h4>
+                <div class="utility-links-track">
+                  <a href="brands.html" class="editorial-utility-link">Return to Brand Directories &rarr;</a>
+                  <a href="castings.html" class="editorial-utility-link">View All Open Briefings &rarr;</a>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+        </div>
+      `;
+      }
+
+      window.addEventListener("DOMContentLoaded", loadData);
+    </script>
+  </body>
+</html>

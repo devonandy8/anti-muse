@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talent Profile — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="talent-detail.css" />
+  </head>
+  <body>
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">ANTI MUSE</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html">Brands</a>
+          <a href="castings.html">Castings</a>
+          <a href="booking.html">Book Talent</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="editorial-container">
+      <section class="viewport-hero-split" id="viewportHero"></section>
+
+      <section class="viewport-stage-carousel">
+        <div class="carousel-meta-header">
+          <h2 class="editorial-section-title">Selected Portfolio</h2>
+          <div class="stage-controls">
+            <button
+              class="stage-arrow prev-btn"
+              aria-label="Previous portfolio frame"
+            >
+              &larr;
+            </button>
+            <span class="stage-counter" id="carouselCounter">01 / 01</span>
+            <button
+              class="stage-arrow next-btn"
+              aria-label="Next portfolio frame"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-deck-wrapper">
+          <div id="carouselStage" class="carousel-stage-track"></div>
+        </div>
+      </section>
+
+      <section
+        class="viewport-booking-deployment"
+        id="viewportBooking"
+      ></section>
+    </main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container footer-baseline">
+        <p>&copy; 2026 Anti Muse LLC. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      let allModels = [];
+      let currentTalent = null;
+      let currentCarouselIndex = 0;
+      let autoSwipeInterval = null;
+
+      async function loadData() {
+        try {
+          const response = await fetch("mock-data.json");
+          const data = await response.json();
+          allModels = data.models || [];
+          const talentId = new URLSearchParams(window.location.search).get(
+            "id",
+          );
+
+          if (talentId) {
+            currentTalent = allModels.find((m) => m.id === parseInt(talentId));
+            if (currentTalent) {
+              renderTalentProfile();
+              setupAutoSwipe();
+            }
+          }
+        } catch (error) {
+          console.error("Error loading model matrix records:", error);
+        }
+      }
+
+      function renderTalentProfile() {
+        if (!currentTalent) return;
+
+        // Viewport 1: Pure 50/50 Split Grid
+        const heroSection = document.getElementById("viewportHero");
+        heroSection.innerHTML = `
+        <div class="hero-details-block">
+          <span class="meta-roster-tag">${currentTalent.role}</span>
+          <h1 class="talent-display-name">${currentTalent.name}</h1>
+          
+          <div class="editorial-spec-sheet">
+            <div class="spec-row"><span>Height</span><strong>${currentTalent.height || "180 CM"}</strong></div>
+            <div class="spec-row"><span>Location Node</span><strong>${currentTalent.location}</strong></div>
+            <div class="spec-row"><span>Specialization</span><strong>${currentTalent.specialties ? currentTalent.specialties.join(" / ") : "Editorial"}</strong></div>
+            <div class="spec-row"><span>Division</span><strong>${currentTalent.experience || "Direct"}</strong></div>
+          </div>
+        </div>
+        <div class="hero-image-block">
+          <div class="square-image-container">
+            <img src="${currentTalent.image}" alt="${currentTalent.name} Master Identity Look">
+          </div>
+        </div>
+      `;
+
+        // Viewport 2: Initialize Carousel Elements
+        buildStageCarousel();
+
+        // Viewport 3: Premium Call to Action Area
+        const bookingSection = document.getElementById("viewportBooking");
+        bookingSection.innerHTML = `
+        <div class="booking-notice-card">
+          <div class="notice-meta">Secure Assignment Placement</div>
+          <h2 class="notice-heading">Request Representation Booking for ${currentTalent.name}</h2>
+          <p class="notice-text">
+            Initiating this request packages this asset's tracking parameters. Your destination booking catalog interface will automatically parse and fill out information fields for fields matching this target talent identity matrix.
+          </p>
+          <button onclick="handleTalentDeployment()" class="booking-action-trigger">
+            Proceed to Secure Booking Desk &rarr;
+          </button>
+        </div>
+      `;
+
+        // Assign Carousel Direct Button Click Event Listeners
+        document.querySelector(".prev-btn").addEventListener("click", () => {
+          resetAutoSwipeTimer();
+          shiftFrame(-1);
+        });
+        document.querySelector(".next-btn").addEventListener("click", () => {
+          resetAutoSwipeTimer();
+          shiftFrame(1);
+        });
+      }
+
+      // Viewport 2 Engine Architecture: Creates structural looping card blocks
+      function buildStageCarousel() {
+        const stage = document.getElementById("carouselStage");
+        if (!currentTalent.portfolio || currentTalent.portfolio.length === 0)
+          return;
+
+        stage.innerHTML = "";
+        currentTalent.portfolio.forEach((item, idx) => {
+          const slide = document.createElement("div");
+          slide.className = "stage-slide-card";
+          slide.innerHTML = `
+          <img src="${item.image}" alt="${item.caption || "Portfolio Image"}">
+          <div class="slide-caption-layer">
+            <h4>${item.caption || ""}</h4>
+            <p>${item.credit || ""}</p>
+          </div>
+        `;
+          stage.appendChild(slide);
+        });
+
+        updateStageCarouselDisplay();
+      }
+
+      function updateStageCarouselDisplay() {
+        const slides = document.querySelectorAll(".stage-slide-card");
+        if (slides.length === 0) return;
+
+        const total = slides.length;
+
+        slides.forEach((slide, idx) => {
+          // Clean dynamic baseline assignment loops
+          slide.classList.remove(
+            "active-frame",
+            "prev-frame",
+            "next-frame",
+            "hidden-frame",
+          );
+
+          // Circular Looping Array Mathematics
+          const prevIndex = (currentCarouselIndex - 1 + total) % total;
+          const nextIndex = (currentCarouselIndex + 1) % total;
+
+          if (idx === currentCarouselIndex) {
+            slide.classList.add("active-frame");
+          } else if (idx === prevIndex) {
+            slide.classList.add("prev-frame");
+          } else if (idx === nextIndex) {
+            slide.classList.add("next-frame");
+          } else {
+            slide.classList.add("hidden-frame");
+          }
+        });
+
+        // Synchronize Visual Counter UI text
+        const currentLabel = String(currentCarouselIndex + 1).padStart(2, "0");
+        const totalLabel = String(total).padStart(2, "0");
+        document.getElementById("carouselCounter").textContent =
+          `${currentLabel} / ${totalLabel}`;
+      }
+
+      function shiftFrame(direction) {
+        if (!currentTalent.portfolio) return;
+        const total = currentTalent.portfolio.length;
+        currentCarouselIndex =
+          (currentCarouselIndex + direction + total) % total;
+        updateStageCarouselDisplay();
+      }
+
+      function setupAutoSwipe() {
+        autoSwipeInterval = setInterval(() => {
+          shiftFrame(1);
+        }, 5000);
+      }
+
+      function resetAutoSwipeTimer() {
+        clearInterval(autoSwipeInterval);
+        setupAutoSwipe();
+      }
+
+      /* ==========================================================
+       VIEWPORT 3 LOGIC: CROSS-PAGE DATA TRANSMISSION PIPELINE
+       ========================================================== */
+      function handleTalentDeployment() {
+        if (!currentTalent) return;
+
+        // Encodes exact runtime metrics to avoid data mutation breaks
+        const bookingPayload = {
+          id: currentTalent.id,
+          name: currentTalent.name,
+          role: currentTalent.role,
+          location: currentTalent.location,
+          image: currentTalent.image,
+        };
+
+        // Method 1: State persist via LocalStorage for clean persistence
+        localStorage.setItem(
+          "anti_muse_pending_booking",
+          JSON.stringify(bookingPayload),
+        );
+
+        // Method 2: Fallback query string appending for secure form mapping state parsing
+        const queryParams = new URLSearchParams({
+          autoPopulate: "true",
+          talentId: bookingPayload.id,
+          talentName: bookingPayload.name,
+          talentRole: bookingPayload.role,
+        });
+
+        // Relocate routing execution pointer to destination target file
+        window.location.href = `booking.html?${queryParams.toString()}`;
+      }
+
+      window.addEventListener("DOMContentLoaded", loadData);
+    </script>
+  </body>
+</html>

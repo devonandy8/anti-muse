@@ -1,0 +1,361 @@
+/* ==========================================================
+   ANTI MUSE ASYMMETRICAL THREE-VIEWPORT ENGINE
+   ========================================================== */
+
+/* --- VIEWPORT 1: 50/50 Desktop Proportional Grid --- */
+.viewport-hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-grid, 60px);
+  padding: 40px 0;
+  min-height: calc(100vh - 140px);
+  align-items: center;
+  border-bottom: 1px solid var(--text-dark, #111);
+}
+
+.hero-details-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.meta-roster-tag {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-muted, #777);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.talent-display-name {
+  font-family: var(--font-serif, serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--text-dark, #111);
+  margin-bottom: 40px;
+  letter-spacing: -0.01em;
+}
+
+/* Premium Minimalist Parameter Rows */
+.editorial-spec-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 440px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 8px;
+}
+
+.spec-row span {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #777);
+}
+
+.spec-row strong {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h3, 1.2rem);
+  font-weight: 400;
+  color: var(--text-dark, #111);
+}
+
+/* Bounded Square Profile Image Component */
+.hero-image-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.square-image-container {
+  width: 100%;
+  max-width: 500px; /* Restricts giant monitor expansion blowout */
+  aspect-ratio: 1 / 1; /* Strictly Square */
+  background-color: var(--bg-neutral, #fafafa);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+}
+
+.square-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- VIEWPORT 2: Three-Panel Center-Focus Portrait Deck --- */
+.viewport-stage-carousel {
+  background-color: var(--bg-neutral, #fdfdfd);
+  padding: 100px 0;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  overflow: hidden;
+}
+
+.carousel-meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1100px;
+  margin: 0 auto 50px auto;
+  padding: 0 40px;
+}
+
+.editorial-section-title {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h2, 1.75rem);
+  font-weight: 400;
+}
+
+.stage-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.stage-counter {
+  font-size: var(--fs-meta, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.stage-arrow {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--text-dark, #111);
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s ease;
+}
+.stage-arrow:hover {
+  transform: scale(1.2);
+}
+
+/* Three Panel Presentation Layer bounds */
+.carousel-deck-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 600px; /* Locked portfolio workspace bounds */
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-stage-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Portrait Card Proportions Engine */
+.stage-slide-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px; /* Master desktop card standard width */
+  aspect-ratio: 3 / 4; /* Proportional high-fashion portfolio standard */
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  z-index: 1;
+  overflow: hidden;
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.6s ease;
+  filter: blur(8px);
+}
+
+.stage-slide-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Interactive Dynamic State Matrices */
+.stage-slide-card.active-frame {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 10;
+  filter: blur(0px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+.stage-slide-card.prev-frame {
+  transform: translate(-140%, -50%) scale(0.85);
+  opacity: 0.4;
+  z-index: 5;
+  filter: blur(4px);
+  cursor: pointer;
+}
+
+.stage-slide-card.next-frame {
+  transform: translate(40%, -50%) scale(0.85);
+  opacity: 0.4;
+  z-index: 5;
+  filter: blur(4px);
+  cursor: pointer;
+}
+
+.stage-slide-card.hidden-frame {
+  opacity: 0;
+  z-index: 0;
+}
+
+/* Inline Dynamic Metadata Captions overlay */
+.slide-caption-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  padding: 30px 20px 20px 20px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stage-slide-card.active-frame:hover .slide-caption-layer {
+  opacity: 1;
+}
+
+.slide-caption-layer h4 {
+  font-family: var(--font-serif, serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.slide-caption-layer p {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* --- VIEWPORT 3: Secure Dynamic Placement Desk Node --- */
+.viewport-booking-deployment {
+  padding: 120px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.booking-notice-card {
+  width: 100%;
+  max-width: 750px;
+  background-color: var(--bg-neutral, #fafafa);
+  border: 1px solid var(--border-color, #e0e0e0);
+  padding: 60px;
+  text-align: center;
+}
+
+.notice-meta {
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--text-muted, #777);
+  margin-bottom: 20px;
+}
+
+.notice-heading {
+  font-family: var(--font-serif, serif);
+  font-size: var(--fs-h2, 1.8rem);
+  font-weight: 400;
+  color: var(--text-dark, #111);
+  margin-bottom: 20px;
+}
+
+.notice-text {
+  font-size: var(--fs-body, 1rem);
+  color: var(--text-muted, #555);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.booking-action-trigger {
+  display: inline-block;
+  background-color: var(--text-dark, #111);
+  color: #fff;
+  border: 1px solid var(--text-dark, #111);
+  padding: 16px 40px;
+  font-size: var(--fs-meta, 0.75rem);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: var(--transition-smooth, all 0.3s ease);
+}
+
+.booking-action-trigger:hover {
+  background-color: transparent;
+  color: var(--text-dark, #111);
+}
+
+/* ==========================================================
+   FLUID RESPONSIVE VIEWPORT BREAKPOINT MATRICES
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .viewport-hero-split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 60px 0;
+    min-height: auto;
+  }
+
+  .hero-details-block {
+    order: 2;
+  }
+
+  .hero-image-block {
+    order: 1;
+  }
+
+  .square-image-container {
+    max-width: 100%;
+  }
+
+  .carousel-deck-wrapper {
+    height: 500px;
+  }
+
+  .stage-slide-card {
+    width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Transforms three panel horizontal layouts into single clean stacked frame layers */
+  .stage-slide-card.prev-frame {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0; /* Clear out sidebar overflow on minimal dimensions screen sizes */
+  }
+
+  .stage-slide-card.next-frame {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+  }
+
+  .stage-slide-card.active-frame {
+    width: 85%;
+    max-width: 360px;
+  }
+
+  .booking-notice-card {
+    padding: 40px 20px;
+  }
+}

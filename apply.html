@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Hub — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="apply.css" />
+  </head>
+  <body class="editorial-body-bg">
+    <div class="top-ticker">
+      <div class="ticker-stream">
+        <div class="ticker-phrase">
+          Showcase Your Talent <span class="ticker-icon">✦</span> Global Roster
+          Submissions Active
+        </div>
+        <div class="ticker-phrase">
+          Showcase Your Talent <span class="ticker-icon">✦</span> Global Roster
+          Submissions Active
+        </div>
+      </div>
+    </div>
+
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">Anti Muse LLC.</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html">Brands</a>
+          <a href="castings.html">Castings</a>
+          <a href="apply.html" class="active-nav-link">Apply</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="nav-search-bar">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            placeholder="Search collective..."
+            disabled
+            style="opacity: 0.3; cursor: not-allowed"
+          />
+        </div>
+      </div>
+    </nav>
+
+    <main class="editorial-container">
+      <header class="apply-hero-header">
+        <span class="apply-context-label">Sourcing Division</span>
+        <h1 class="serif-title apply-main-title">Join The Collective</h1>
+        <p class="apply-hero-narrative">
+          We represent exceptional models, multi-disciplinary creators, and
+          vanguard photographers globally. Select your pipeline below.
+        </p>
+      </header>
+
+      <section class="apply-interface-deck">
+        <div class="tabs-container-matrix">
+          <div class="tabs-header-nav">
+            <button class="tab-trigger-node active" data-tab="models">
+              01 / Models & Faces
+            </button>
+            <button class="tab-trigger-node" data-tab="creators">
+              02 / Creators & Visionaries
+            </button>
+          </div>
+
+          <div id="models" class="tab-panel-track active">
+            <form class="apply-editorial-form">
+              <h2 class="form-section-title">Model Profile Enrollment</h2>
+
+              <div class="form-grid-row-two">
+                <div class="form-input-node">
+                  <label for="modelFirstName">First Name *</label>
+                  <input
+                    type="text"
+                    id="modelFirstName"
+                    name="firstName"
+                    required
+                    placeholder="e.g., Ananya"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="modelLastName">Last Name *</label>
+                  <input
+                    type="text"
+                    id="modelLastName"
+                    name="lastName"
+                    required
+                    placeholder="e.g., Jansen"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-row-two">
+                <div class="form-input-node">
+                  <label for="modelEmail">Email Address *</label>
+                  <input
+                    type="email"
+                    id="modelEmail"
+                    name="email"
+                    required
+                    placeholder="name@domain.com"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="modelPhone">Contact Number</label>
+                  <input
+                    type="tel"
+                    id="modelPhone"
+                    name="phone"
+                    placeholder="+XX 000 000 000"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-row-three">
+                <div class="form-input-node">
+                  <label for="modelAge">Age *</label>
+                  <input
+                    type="number"
+                    id="modelAge"
+                    name="age"
+                    min="16"
+                    max="100"
+                    required
+                    placeholder="Age"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="modelHeight">Height (cm) *</label>
+                  <input
+                    type="number"
+                    id="modelHeight"
+                    name="height"
+                    min="140"
+                    max="210"
+                    required
+                    placeholder="e.g., 178"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="modelLocation">Base Location *</label>
+                  <input
+                    type="text"
+                    id="modelLocation"
+                    name="location"
+                    placeholder="City, Country"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-input-node">
+                <label for="modelExperience">Experience Matrix Tier *</label>
+                <div class="custom-select-node">
+                  <select id="modelExperience" name="experience" required>
+                    <option value="">Select Professional Track Record</option>
+                    <option value="Beginner">
+                      Emerging Track (No professional representation yet)
+                    </option>
+                    <option value="Some Experience">
+                      Mid-Tier Development Track (1-2 years portfolio
+                      development)
+                    </option>
+                    <option value="Experienced">
+                      Established Track (3+ years consistent global work)
+                    </option>
+                    <option value="Professional">
+                      Elite Agency Placement Record
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-input-node">
+                <label>Primary Specializations *</label>
+                <div class="checkbox-editorial-matrix">
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Editorial" />
+                    <span class="checkbox-box-tile">Editorial Print</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Runway" />
+                    <span class="checkbox-box-tile">Runway / Catwalk</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input
+                      type="checkbox"
+                      name="specialty"
+                      value="Commercial"
+                    />
+                    <span class="checkbox-box-tile">Commercial Campaign</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Beauty" />
+                    <span class="checkbox-box-tile">High-Gloss Beauty</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input
+                      type="checkbox"
+                      name="specialty"
+                      value="Social Media"
+                    />
+                    <span class="checkbox-box-tile">Digital Content Muse</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-input-node">
+                <label for="modelPortfolio"
+                  >Digital Index / Instagram Handle</label
+                >
+                <input
+                  type="text"
+                  id="modelPortfolio"
+                  name="portfolio"
+                  placeholder="https://portfolio.com or @handle"
+                />
+              </div>
+
+              <div class="form-input-node">
+                <label for="modelBio">Biographical Narrative Statement</label>
+                <textarea
+                  id="modelBio"
+                  name="bio"
+                  placeholder="Share your architectural background, aesthetic vision statement, and industry trajectory..."
+                  rows="4"
+                ></textarea>
+              </div>
+
+              <div class="form-legal-row">
+                <label class="custom-checkbox-node legal-toggle">
+                  <input type="checkbox" name="terms" required />
+                  <span class="checkbox-box-tile text-only"
+                    >I verify all data parameters submitted are metric-accurate
+                    and authorize asset evaluation.</span
+                  >
+                </label>
+              </div>
+
+              <button type="submit" class="prestige-submit-btn">
+                Transmit Portfolio Record <span class="btn-arrow">&rarr;</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="creators" class="tab-panel-track">
+            <form class="apply-editorial-form">
+              <h2 class="form-section-title">Creative Artisan Registration</h2>
+
+              <div class="form-grid-row-two">
+                <div class="form-input-node">
+                  <label for="creatorName">Full Legal Name *</label>
+                  <input
+                    type="text"
+                    id="creatorName"
+                    name="fullName"
+                    required
+                    placeholder="e.g., Sterling Vance"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="creatorEmail">Email Address *</label>
+                  <input
+                    type="email"
+                    id="creatorEmail"
+                    name="email"
+                    required
+                    placeholder="artisan@domain.com"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-row-two">
+                <div class="form-input-node">
+                  <label for="creatorPhone">Contact Number</label>
+                  <input
+                    type="tel"
+                    id="creatorPhone"
+                    name="phone"
+                    placeholder="+XX 000 000 000"
+                  />
+                </div>
+                <div class="form-input-node">
+                  <label for="creatorLocation"
+                    >Primary Operational Base *</label
+                  >
+                  <input
+                    type="text"
+                    id="creatorLocation"
+                    name="location"
+                    placeholder="City, Country"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-row-two">
+                <div class="form-input-node">
+                  <label for="creatorRole">Aesthetic Focus Discipline *</label>
+                  <div class="custom-select-node">
+                    <select id="creatorRole" name="role" required>
+                      <option value="">Select Core Discipline</option>
+                      <option value="Photographer">
+                        Principal Photographer
+                      </option>
+                      <option value="Videographer">
+                        Motion / Cinematographer
+                      </option>
+                      <option value="Stylist">
+                        Wardrobe Stylist / Curator
+                      </option>
+                      <option value="Makeup Artist">
+                        MUA / Hair Architecture
+                      </option>
+                      <option value="Creative Director">
+                        Creative Director
+                      </option>
+                      <option value="Art Director">Art Director</option>
+                      <option value="Other">Cross-Disciplinary Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-input-node">
+                  <label for="creatorExperience">Tenure Range *</label>
+                  <div class="custom-select-node">
+                    <select id="creatorExperience" name="experience" required>
+                      <option value="">Select Tenure Window</option>
+                      <option value="1-2">1-2 Years Agency Exposure</option>
+                      <option value="3-5">3-5 Years Established Record</option>
+                      <option value="5+">
+                        5+ Years Principal Prestige Track
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-input-node">
+                <label>Aesthetic Genre Capabilities *</label>
+                <div class="checkbox-editorial-matrix">
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Fashion" />
+                    <span class="checkbox-box-tile">Avant-Garde Fashion</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Beauty" />
+                    <span class="checkbox-box-tile">Macro Beauty Imagery</span>
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input
+                      type="checkbox"
+                      name="specialty"
+                      value="Commercial"
+                    />
+                    <span class="checkbox-box-tile"
+                      >Corporate Commercial Production</span
+                    >
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Editorial" />
+                    <span class="checkbox-box-tile"
+                      >Editorial Print Layouts</span
+                    >
+                  </label>
+                  <label class="custom-checkbox-node">
+                    <input type="checkbox" name="specialty" value="Lifestyle" />
+                    <span class="checkbox-box-tile"
+                      >High-End Modern Lifestyle</span
+                    >
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-input-node">
+                <label for="creatorPortfolio"
+                  >Verified Portfolio Manifest URL *</label
+                >
+                <input
+                  type="text"
+                  id="creatorPortfolio"
+                  name="portfolio"
+                  placeholder="https://manifest-domain.com"
+                  required
+                />
+              </div>
+
+              <div class="form-input-node">
+                <label for="creatorBio">Creative Manifesto Statement</label>
+                <textarea
+                  id="creatorBio"
+                  name="bio"
+                  placeholder="Outline your specific tonal style guides, camera matrices, or design inspirations..."
+                  rows="4"
+                ></textarea>
+              </div>
+
+              <div class="form-input-node">
+                <label for="creatorAvailability"
+                  >Deployment Availability Status *</label
+                >
+                <div class="custom-select-node">
+                  <select id="creatorAvailability" name="availability" required>
+                    <option value="">Select Global Availability</option>
+                    <option value="Full-time">
+                      Exclusive Full-Time Representation
+                    </option>
+                    <option value="Part-time">Part-Time Node Coverage</option>
+                    <option value="Project-based">
+                      Project-Based Solo Bookings
+                    </option>
+                    <option value="Freelance">
+                      Open Freelance Contract Assignment
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-legal-row">
+                <label class="custom-checkbox-node legal-toggle">
+                  <input type="checkbox" name="terms" required />
+                  <span class="checkbox-box-tile text-only"
+                    >I agree to terms, data indexing laws, and global visual
+                    assessments by Anti Muse LLC.</span
+                  >
+                </label>
+              </div>
+
+              <button type="submit" class="prestige-submit-btn">
+                Transmit Creator Record <span class="btn-arrow">&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container">
+        <div class="footer-grid-tree">
+          <div>
+            <div class="footer-corporate-brand">ANTI MUSE</div>
+            <p
+              style="
+                line-height: 1.7;
+                font-size: var(--fs-body);
+                max-width: 320px;
+              "
+            >
+              Global talent sourcing and representation connecting brands with
+              vetted international models and creators.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Explore</h4>
+            <div class="footer-links-list">
+              <a href="talent-directory.html">Talent Directory</a>
+              <a href="brands.html">Brands</a>
+              <a href="castings.html">Castings</a>
+              <a href="about.html">About Team</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Talent</h4>
+            <div class="footer-links-list">
+              <a href="apply.html">Apply System</a>
+              <a href="castings.html">Open Opportunities</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Company</h4>
+            <div class="footer-links-list">
+              <a href="about.html">About</a>
+              <a href="contact.html">Contact Hub</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-baseline-strip">
+          <div>All content Copyright &copy; ANTI MUSE 2026.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // High-Performance Tab Engine Array Switching
+      const tabButtons = document.querySelectorAll(".tab-trigger-node");
+      const tabContents = document.querySelectorAll(".tab-panel-track");
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tabName = button.getAttribute("data-tab");
+
+          tabButtons.forEach((btn) => btn.classList.remove("active"));
+          tabContents.forEach((content) => content.classList.remove("active"));
+
+          button.classList.add("active");
+          document.getElementById(tabName).classList.add("active");
+        });
+      });
+
+      // Secure Processing Submissions
+      document.querySelectorAll(".apply-editorial-form").forEach((form) => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert(
+            "Transmission complete. Your profile index record has reached our assessment deck. Review protocols take 5-7 working nodes.",
+          );
+          form.reset();
+        });
+      });
+    </script>
+  </body>
+</html>

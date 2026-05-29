@@ -1,0 +1,293 @@
+/* --- BOOKING PAGE STYLES --- */
+
+.booking-hero {
+  padding: 80px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 60px;
+}
+
+.booking-hero h1 {
+  font-size: var(--fs-h1);
+  margin-bottom: 20px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.booking-hero p {
+  font-size: var(--fs-h3);
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* BOOKING SECTION */
+
+.booking-section {
+  padding: 60px 40px;
+  margin-bottom: 80px;
+}
+
+.tabs-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* TAB HEADER */
+
+.tabs-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 60px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.tab-button {
+  padding: 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-button:hover {
+  color: var(--text-dark);
+}
+
+.tab-button.active {
+  color: var(--text-dark);
+  border-bottom-color: var(--text-dark);
+}
+
+/* TAB CONTENT */
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FORM STYLING */
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: var(--fs-body);
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: var(--bg-white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--text-dark);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.submit-btn {
+  padding: 16px 32px;
+  border: 2px solid var(--text-dark);
+  background-color: var(--text-dark);
+  color: var(--bg-white);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.submit-btn:hover {
+  background-color: transparent;
+  color: var(--text-dark);
+  transform: scale(1.02);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1024px) {
+  .booking-hero {
+    padding: 60px 30px;
+    margin-bottom: 40px;
+  }
+
+  .booking-section {
+    padding: 40px 30px;
+  }
+
+  .form-row {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-hero {
+    padding: 50px 20px;
+    margin-bottom: 30px;
+  }
+
+  .booking-hero h1 {
+    font-size: var(--fs-h2);
+  }
+
+  .booking-hero p {
+    font-size: var(--fs-body);
+  }
+
+  .booking-section {
+    padding: 30px 20px;
+    margin-bottom: 40px;
+  }
+
+  .tabs-header {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+
+  .tab-button {
+    padding: 15px;
+    border-bottom: 2px solid transparent !important;
+    border-right: 2px solid var(--border-color);
+  }
+
+  .tab-button.active {
+    border-right-color: var(--text-dark);
+    border-bottom: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-hero {
+    padding: 40px 15px;
+  }
+
+  .booking-hero h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .booking-hero p {
+    font-size: 0.95rem;
+  }
+
+  .booking-section {
+    padding: 20px 15px;
+  }
+
+  .tabs-header {
+    gap: 0;
+    margin-bottom: 30px;
+  }
+
+  .tab-button {
+    padding: 12px 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .form-group {
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 0.65rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+  }
+
+  .form-row {
+    gap: 15px;
+  }
+
+  .submit-btn {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}

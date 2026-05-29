@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Castings — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="castings.css" />
+  </head>
+  <body class="editorial-body-bg">
+    <div class="top-ticker">
+      <div class="ticker-stream">
+        <div class="ticker-phrase">
+          Active Opportunities <span class="ticker-icon">✦</span> Apply Now to
+          Exciting Projects
+        </div>
+        <div class="ticker-phrase">
+          Active Opportunities <span class="ticker-icon">✦</span> Apply Now to
+          Exciting Projects
+        </div>
+      </div>
+    </div>
+
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">Anti Muse LLC.</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html">Brands</a>
+          <a href="castings.html" class="active-nav-link">Castings</a>
+          <a href="apply.html">Apply</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="nav-search-bar">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Search castings..." />
+        </div>
+      </div>
+    </nav>
+
+    <main class="editorial-container">
+      <header class="castings-hero-header">
+        <span class="castings-context-label">Project Pipeline</span>
+        <h1 class="serif-title castings-main-title">
+          Open Castings & Opportunities
+        </h1>
+      </header>
+
+      <section class="castings-filter-matrix">
+        <div class="filter-group-node">
+          <label for="typeFilter">Casting Type</label>
+          <div class="select-wrapper">
+            <select id="typeFilter" class="filter-select-engine">
+              <option value="">All Types</option>
+              <option value="Editorial">Editorial</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Runway">Runway</option>
+              <option value="UGC">UGC</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-group-node">
+          <label for="locationFilter">Location Node</label>
+          <div class="select-wrapper">
+            <select id="locationFilter" class="filter-select-engine">
+              <option value="">All Locations</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-group-node">
+          <label for="statusFilter">Availability Status</label>
+          <div class="select-wrapper">
+            <select id="statusFilter" class="filter-select-engine">
+              <option value="">All Status</option>
+              <option value="Active">Active Placement</option>
+              <option value="Closing">Closing Soon</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="castings-deck-track" id="castingsList"></section>
+    </main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container">
+        <div class="footer-grid-tree">
+          <div>
+            <div class="footer-corporate-brand">ANTI MUSE</div>
+            <p
+              style="
+                line-height: 1.7;
+                font-size: var(--fs-body);
+                max-width: 320px;
+              "
+            >
+              Global talent sourcing and representation connecting brands with
+              vetted international models and creators.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Explore</h4>
+            <div class="footer-links-list">
+              <a href="talent-directory.html">Talent Directory</a>
+              <a href="brands.html">Brands</a>
+              <a href="castings.html">Castings</a>
+              <a href="booking.html">Booking</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Talent</h4>
+            <div class="footer-links-list">
+              <a href="apply.html">Apply</a>
+              <a href="castings.html">Open Opportunities</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Company</h4>
+            <div class="footer-links-list">
+              <a href="about.html">About</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-baseline-strip">
+          <div>All content Copyright &copy; ANTI MUSE 2026.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let allCastings = [];
+
+      async function loadData() {
+        try {
+          const response = await fetch("mock-data.json");
+          const data = await response.json();
+          allCastings = data.castings || [];
+          populateLocationFilter();
+          renderCastings(allCastings);
+        } catch (error) {
+          console.error("Error loading digital casting records:", error);
+        }
+      }
+
+      function populateLocationFilter() {
+        const locationFilter = document.getElementById("locationFilter");
+        const locations = [
+          ...new Set(allCastings.map((c) => c.location.split("(")[0].trim())),
+        ];
+
+        locations.forEach((loc) => {
+          const option = document.createElement("option");
+          option.value = loc;
+          option.textContent = loc;
+          locationFilter.appendChild(option);
+        });
+      }
+
+      function renderCastings(castings) {
+        const list = document.getElementById("castingsList");
+        list.innerHTML = "";
+
+        if (castings.length === 0) {
+          list.innerHTML = `
+      <div class="empty-castings-state">
+        <p>No active project scopes match your chosen filters configuration.</p>
+      </div>
+    `;
+          return;
+        }
+
+        castings.forEach((casting) => {
+          const block = document.createElement("article");
+          block.className = "casting-editorial-card";
+          block.innerHTML = `
+      <div class="card-primary-content">
+        <div class="card-identity-header">
+          <span class="casting-brand-tag">${casting.brand}</span>
+          <span class="status-architectural-badge ${casting.status.toLowerCase()}">${casting.status}</span>
+        </div>
+        
+        <h3 class="casting-display-title">
+          <a href="casting-detail.html?id=${casting.id}">${casting.title}</a>
+        </h3>
+        
+        <p class="casting-editorial-brief">${casting.description}</p>
+        
+        <div class="card-action-baseline">
+          <a href="casting-detail.html?id=${casting.id}" class="prestige-card-btn">
+            Review Full Briefing <span class="arrow-icon">&rarr;</span>
+          </a>
+        </div>
+      </div>
+      
+      <div class="card-spec-sidebar">
+        <div class="sidebar-spec-node">
+          <span class="node-label">Production</span>
+          <span class="node-value">${casting.type}</span>
+        </div>
+        <div class="sidebar-spec-node">
+          <span class="node-label">Geographic Node</span>
+          <span class="node-value">${casting.location}</span>
+        </div>
+        <div class="sidebar-spec-node">
+          <span class="node-label">Submission Window</span>
+          <span class="node-value">${new Date(casting.deadline).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
+        </div>
+        <div class="sidebar-spec-node highlight-node">
+          <span class="node-label">Financial Allocation</span>
+          <span class="node-value financial-text">${casting.budget}</span>
+        </div>
+      </div>
+    `;
+          list.appendChild(block);
+        });
+      }
+      function applyFilters() {
+        const type = document.getElementById("typeFilter").value;
+        const location = document.getElementById("locationFilter").value;
+        const status = document.getElementById("statusFilter").value;
+
+        let filtered = allCastings.filter((casting) => {
+          const typeMatch = !type || casting.type === type;
+          const locMatch = !location || casting.location.includes(location);
+          const statusMatch = !status || casting.status === status;
+          return typeMatch && locMatch && statusMatch;
+        });
+
+        renderCastings(filtered);
+      }
+
+      document
+        .getElementById("typeFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("locationFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("statusFilter")
+        .addEventListener("change", applyFilters);
+
+      window.addEventListener("DOMContentLoaded", loadData);
+    </script>
+  </body>
+</html>

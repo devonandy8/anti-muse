@@ -1,0 +1,205 @@
+/* ==========================================================
+   ANTI MUSE EDITORIAL ABOUT PROFILE DESIGN SYSTEM
+   ========================================================== */
+
+/* --- Hero Layout Node --- */
+.about-hero-header {
+  padding: 100px 0 6px 0;
+  border-bottom: 1px solid var(--text-dark);
+  margin-bottom: 80px;
+}
+
+.about-context-label {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.about-main-title {
+  text-align: left !important;
+  font-size: var(--fs-display);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.about-hero-narrative {
+  font-size: var(--fs-h3);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+/* --- Stark Asymmetric Manifesto Section --- */
+.manifesto-split-matrix {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 60px;
+  margin-bottom: 100px;
+}
+
+.matrix-index {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-dark);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.matrix-sticky-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.manifesto-content-right {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.manifesto-block {
+  border-left: 2px solid var(--text-dark);
+  padding-left: 32px;
+}
+
+.manifesto-block-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.manifesto-block-body {
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* Stark Linear Division element */
+.stark-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 100px;
+}
+
+/* ==========================================================
+   GLOBAL PLACEMENT NODE GRIDS
+   ========================================================== */
+.hubs-deck-matrix {
+  margin-bottom: 140px;
+}
+
+.section-title-row {
+  margin-bottom: 50px;
+}
+
+.section-inline-title {
+  font-size: var(--fs-display-sm);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.hubs-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Stark Grid Cell Block Design */
+.hub-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  border-radius: 0 !important; /* Total absence of rounded edges */
+  transition: var(--transition-smooth);
+}
+
+.hub-card:hover {
+  border-color: var(--text-dark);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+}
+
+.hub-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.hub-code {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.hub-city-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  color: var(--text-dark);
+}
+
+.hub-desc {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ==========================================================
+   DYNAMIC MOBILE OVERRIDES
+   ========================================================== */
+@media (max-width: 1200px) {
+  .hubs-grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .manifesto-split-matrix {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .manifesto-block {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero-header {
+    padding: 60px 0 0 0;
+  }
+
+  .about-main-title {
+    font-size: var(--fs-h1);
+  }
+
+  .hubs-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hub-card {
+    padding: 24px;
+    min-height: auto;
+  }
+}

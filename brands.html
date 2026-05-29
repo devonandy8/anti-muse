@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Partners — ANTI MUSE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brands.css" />
+  </head>
+  <body class="editorial-body-bg">
+    <div class="top-ticker">
+      <div class="ticker-stream">
+        <div class="ticker-phrase">
+          Partner With Top Creative Minds
+          <span class="ticker-icon">✦</span> Global Agency Nodes
+        </div>
+        <div class="ticker-phrase">
+          Partner With Top Creative Minds
+          <span class="ticker-icon">✦</span> Global Agency Nodes
+        </div>
+      </div>
+    </div>
+
+    <nav class="editorial-nav">
+      <div class="editorial-container nav-inner">
+        <div class="nav-logo"><a href="index.html">Anti Muse LLC.</a></div>
+        <div class="nav-menu-links">
+          <a href="talent-directory.html">Talent</a>
+          <a href="brands.html" class="active-nav-link">Brands</a>
+          <a href="castings.html">Castings</a>
+          <a href="apply.html">Apply</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="nav-search-bar">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="brandSearch"
+            placeholder="Search partners..."
+            oninput="applyFilters()"
+          />
+        </div>
+      </div>
+    </nav>
+
+    <main class="editorial-container">
+      <header class="brands-hero-header">
+        <span class="brands-context-label">Collaborative Ecosystem</span>
+        <h1 class="serif-title brands-main-title">
+          Creative Partners & Agencies
+        </h1>
+      </header>
+
+      <section class="brands-filter-matrix">
+        <div class="filter-group-node">
+          <label for="categoryFilter">Category Alignment</label>
+          <div class="select-wrapper">
+            <select id="categoryFilter" class="filter-select-engine">
+              <option value="">All Matrix Categories</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="brands-deck-track" id="brandsGrid"></section>
+    </main>
+
+    <footer class="editorial-footer">
+      <div class="editorial-container">
+        <div class="footer-grid-tree">
+          <div>
+            <div class="footer-corporate-brand">ANTI MUSE</div>
+            <p
+              style="
+                line-height: 1.7;
+                font-size: var(--fs-body);
+                max-width: 320px;
+              "
+            >
+              Global talent sourcing and representation connecting brands with
+              vetted international models and creators.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Explore</h4>
+            <div class="footer-links-list">
+              <a href="talent-directory.html">Talent Directory</a>
+              <a href="brands.html">Brands</a>
+              <a href="castings.html">Castings</a>
+              <a href="about.html">About Team</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">For Talent</h4>
+            <div class="footer-links-list">
+              <a href="apply.html">Apply System</a>
+              <a href="castings.html">Open Opportunities</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading-node">Company</h4>
+            <div class="footer-links-list">
+              <a href="about.html">About</a>
+              <a href="contact.html">Contact Hub</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-baseline-strip">
+          <div>All content Copyright &copy; ANTI MUSE 2026.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let allBrands = [];
+
+      async function loadData() {
+        try {
+          const response = await fetch("mock-data.json");
+          const data = await response.json();
+          allBrands = data.brands || [];
+          populateFilters();
+          renderBrands(allBrands);
+        } catch (error) {
+          console.error("Error accessing partner database records:", error);
+        }
+      }
+
+      function populateFilters() {
+        const categoryFilter = document.getElementById("categoryFilter");
+        const categories = [
+          ...new Set(allBrands.map((b) => b.category)),
+        ].sort();
+
+        categories.forEach((category) => {
+          const option = document.createElement("option");
+          option.value = category;
+          option.textContent = category;
+          categoryFilter.appendChild(option);
+        });
+
+        categoryFilter.addEventListener("change", applyFilters);
+      }
+
+      function renderBrands(brands) {
+        const grid = document.getElementById("brandsGrid");
+        grid.innerHTML = "";
+
+        if (brands.length === 0) {
+          grid.innerHTML = `
+      <div class="empty-brands-state">
+        <p>No creative partners match your current filter parameters configuration.</p>
+      </div>
+    `;
+          return;
+        }
+
+        brands.forEach((brand) => {
+          const card = document.createElement("article");
+          card.className = "brand-editorial-card";
+          card.innerHTML = `
+      <div class="brand-card-header-row">
+        <div class="brand-logo-square-container">
+          <img src="${brand.logo}" alt="${brand.name} Logo" class="brand-logo-asset" loading="lazy" />
+        </div>
+        <div class="brand-identity-meta">
+          <span class="brand-category-badge">${brand.category}</span>
+          <h3 class="brand-display-name">${brand.name}</h3>
+        </div>
+      </div>
+      
+      <div class="brand-card-body-content">
+        <p class="brand-editorial-narrative">${brand.description}</p>
+        <div class="brand-action-baseline">
+          <a href="${brand.website}" target="_blank" rel="noopener noreferrer" class="brand-prestige-btn">
+            View Profile Node <span class="arrow-icon">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    `;
+          grid.appendChild(card);
+        });
+      }
+      function applyFilters() {
+        const category = document.getElementById("categoryFilter").value;
+        const searchQuery = document.getElementById("brandSearch")
+          ? document.getElementById("brandSearch").value.toLowerCase()
+          : "";
+
+        let filtered = allBrands.filter((brand) => {
+          const matchesCategory = !category || brand.category === category;
+          const matchesSearch =
+            !searchQuery ||
+            brand.name.toLowerCase().includes(searchQuery) ||
+            brand.description.toLowerCase().includes(searchQuery);
+          return matchesCategory && matchesSearch;
+        });
+
+        renderBrands(filtered);
+      }
+
+      window.addEventListener("DOMContentLoaded", loadData);
+    </script>
+  </body>
+</html>

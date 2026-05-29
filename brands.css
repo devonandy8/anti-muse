@@ -1,0 +1,366 @@
+/* ==========================================================
+   ANTI MUSE BRANDS DIRECTORY STYLING MODULE
+   ========================================================== */
+
+/* --- Hero Layout Node --- */
+.brands-hero-header {
+  padding: 100px 0 6px 0;
+  border-bottom: 1px solid var(--text-dark);
+  margin-bottom: 50px;
+}
+
+.brands-context-label {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.brands-main-title {
+  text-align: left !important;
+  font-size: var(--fs-display);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+/* --- Filter Sub-Matrix Layout --- */
+.brands-filter-matrix {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.filter-group-node {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+}
+
+.filter-group-node label {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper::after {
+  content: "↓";
+  font-size: 0.8rem;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-dark);
+}
+
+.filter-select-engine {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: var(--fs-body);
+  font-family: var(--font-sans);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-select-engine:focus {
+  border-color: var(--text-dark);
+}
+
+/* --- Premium 3-Column Document Grid Pipeline --- */
+.brands-deck-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 120px;
+}
+
+.brand-editorial-card {
+  background-color: var(--bg-neutral);
+  border: 1px solid var(--border-color);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  transition: var(--transition-smooth);
+}
+
+.brand-editorial-card:hover {
+  border-color: var(--text-dark);
+  background-color: var(--bg-white);
+  transform: translateY(-4px);
+}
+
+.brand-card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand-category-badge {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.brand-display-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.brand-editorial-narrative {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+/* --- Luxury Navigation Access Points --- */
+.brand-prestige-btn {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dark);
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.brand-prestige-btn:hover {
+  border-bottom-color: var(--text-dark);
+}
+
+.brand-prestige-btn .arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.brand-prestige-btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Empty State Handling Fallback Window */
+.empty-brands-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 0;
+  border: 1px dashed var(--border-color);
+  color: var(--text-muted);
+}
+
+/* ==========================================================
+   RESPONSIVE VIEWPORT BREAKPOINTS MATRIX
+   ========================================================== */
+@media (max-width: 1100px) {
+  .brands-deck-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .brands-hero-header {
+    padding: 60px 0 0 0;
+  }
+
+  .brands-filter-matrix {
+    flex-direction: column;
+  }
+
+  .filter-group-node {
+    width: 100%;
+  }
+
+  .brands-deck-track {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .brand-editorial-card {
+    min-height: auto;
+    padding: 30px;
+  }
+}
+/* ==========================================================
+   PREMIUM EDITORIAL BRAND DIRECTORY MODULE
+   ========================================================== */
+
+.brands-deck-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 120px;
+}
+
+/* --- The Redesigned Card Module --- */
+.brand-editorial-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-smooth);
+}
+
+/* Interaction Frame Animation */
+.brand-editorial-card:hover {
+  border-color: var(--text-dark);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Crisp Asymmetric Header Array --- */
+.brand-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+
+/* Strict Visible Square Logo Element Window */
+.brand-logo-square-container {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-neutral);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.brand-logo-asset {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Change to 'contain' if source icons require strict safe zones */
+  filter: grayscale(100%);
+  opacity: 0.9;
+  transition: var(--transition-smooth);
+}
+
+/* Interactive States inside the row components */
+.brand-editorial-card:hover .brand-logo-square-container {
+  border-color: var(--text-dark);
+}
+
+.brand-editorial-card:hover .brand-logo-asset {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* --- Typography Spacing Blocks --- */
+.brand-identity-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-category-badge {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.brand-display-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-card-body-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand-editorial-narrative {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* --- Minimalist Luxury Trigger Button --- */
+.brand-prestige-btn {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dark);
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.brand-prestige-btn:hover {
+  border-bottom-color: var(--text-dark);
+}
+
+.brand-prestige-btn .arrow-icon {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-editorial-card:hover .brand-prestige-btn .arrow-icon {
+  transform: translateX(6px);
+}
+
+/* --- Dynamic Viewport Overrides --- */
+@media (max-width: 1200px) {
+  .brands-deck-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .brands-deck-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .brand-editorial-card {
+    padding: 24px;
+  }
+
+  .brand-card-header-row {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+}

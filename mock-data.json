@@ -1,0 +1,338 @@
+{
+  "models": [
+    {
+      "id": 1,
+      "name": "Alicja Tubilewicz",
+      "role": "High Fashion Model",
+      "location": "New York, USA",
+      "image": "https://i.pinimg.com/736x/81/49/b9/8149b9804201078276ccf09b23cba090.jpg",
+      "height": "5'11\"",
+      "experience": "Established",
+      "specialties": ["Editorial", "Runway", "Commercial"],
+      "portfolio": [
+        {
+          "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80",
+          "caption": "Khaite S26 Lookbook",
+          "credit": "Editorial"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+          "caption": "Vogue Editorial",
+          "credit": "Magazine"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80",
+          "caption": "Harper's Bazaar",
+          "credit": "Cover Story"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80",
+          "caption": "Tommy Hilfiger",
+          "credit": "Campaign"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1445205170230-053b830c6038?auto=format&fit=crop&w=800&q=80",
+          "caption": "Loewe Precollection",
+          "credit": "Fashion"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80",
+          "caption": "Luxury Editorial",
+          "credit": "Magazine"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Kelvin Bueno",
+      "role": "Visual Artist & Creator",
+      "location": "Los Angeles, USA",
+      "image": "https://i.pinimg.com/736x/c7/c3/6c/c7c36c929205f0264d331cac87b08ac1.jpg",
+      "height": "6'0\"",
+      "experience": "Professional",
+      "specialties": ["Commercial", "Fashion", "Lifestyle"],
+      "portfolio": [
+        {
+          "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+          "caption": "Fashion Editorial",
+          "credit": "Magazine"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+          "caption": "Campaign Work",
+          "credit": "Brand"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Matthew Helms",
+      "role": "Editorial Lead Model",
+      "location": "London, UK",
+      "image": "https://i.pinimg.com/736x/14/0d/30/140d30b5bbb2da9b96b47ab4f0d5bcc3.jpg",
+      "height": "6'1\"",
+      "experience": "Elite",
+      "specialties": ["Editorial", "Runway", "Print"],
+      "portfolio": []
+    },
+    {
+      "id": 4,
+      "name": "Dara Signature",
+      "role": "Creative Fashion Director",
+      "location": "Paris, France",
+      "image": "https://i.pinimg.com/1200x/ff/ef/a6/ffefa64e3b2d60fb8a41fc1aba6f814b.jpg",
+      "height": "5'10\"",
+      "experience": "Elite",
+      "specialties": ["Editorial", "Fashion", "Luxury"],
+      "portfolio": []
+    },
+    {
+      "id": 5,
+      "name": "Sophie Laurent",
+      "role": "Fashion & Beauty Model",
+      "location": "Milan, Italy",
+      "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
+      "height": "5'9\"",
+      "experience": "Established",
+      "specialties": ["Beauty", "Fashion", "Commercial"],
+      "portfolio": []
+    },
+    {
+      "id": 6,
+      "name": "Marcus Chen",
+      "role": "Content Creator",
+      "location": "Tokyo, Japan",
+      "image": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=300&q=80",
+      "height": "5'10\"",
+      "experience": "Professional",
+      "specialties": ["Social Media", "Commercial", "Lifestyle"],
+      "portfolio": []
+    },
+    {
+      "id": 7,
+      "name": "Emma Rodriguez",
+      "role": "Digital Influencer",
+      "location": "Barcelona, Spain",
+      "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
+      "height": "5'8\"",
+      "experience": "Emerging",
+      "specialties": ["Social Media", "Lifestyle", "Beauty"],
+      "portfolio": []
+    },
+    {
+      "id": 8,
+      "name": "Alex Thompson",
+      "role": "Commercial Model",
+      "location": "Sydney, Australia",
+      "image": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80",
+      "height": "6'0\"",
+      "experience": "Professional",
+      "specialties": ["Commercial", "Print", "Digital"],
+      "portfolio": []
+    }
+  ],
+  "agencies": [
+    {
+      "id": 1,
+      "name": "SOCIETY",
+      "type": "Modeling",
+      "description": "Elite modeling agency representing top-tier international talent",
+      "location": "New York, USA"
+    },
+    {
+      "id": 2,
+      "name": "IMG Models",
+      "type": "Modeling",
+      "description": "Global modeling powerhouse with offices worldwide",
+      "location": "New York, USA"
+    },
+    {
+      "id": 3,
+      "name": "Elite Model Management",
+      "type": "Modeling",
+      "description": "Premium model representation across multiple continents",
+      "location": "Paris, France"
+    },
+    {
+      "id": 4,
+      "name": "art + commerce",
+      "type": "Creative",
+      "description": "Cutting-edge creative representation and talent management",
+      "location": "New York, USA"
+    },
+    {
+      "id": 5,
+      "name": "CLM AGENCY",
+      "type": "Creative",
+      "description": "International creative talent and director representation",
+      "location": "Paris, France"
+    },
+    {
+      "id": 6,
+      "name": "FORWARD",
+      "type": "Creative",
+      "description": "Forward-thinking creative collective and talent agency",
+      "location": "London, UK"
+    },
+    {
+      "id": 7,
+      "name": "Wilhelmina",
+      "type": "Modeling",
+      "description": "Distinguished modeling agency with global reach",
+      "location": "New York, USA"
+    },
+    {
+      "id": 8,
+      "name": "Model 1",
+      "type": "Modeling",
+      "description": "Boutique modeling agency specializing in editorial talent",
+      "location": "Los Angeles, USA"
+    }
+  ],
+  "brands": [
+    {
+      "name": "NÉON ARCHIVE",
+      "category": "Haute Couture & Luxury",
+      "logo": "https://i.pinimg.com/736x/88/28/25/882825c0b77e61bc74b93bd70e25876a.jpg",
+      "description": "Paris-based design house exploring minimalist cyberpunk structures, oversized raw tailoring textures, and deconstructed brutalist ready-to-wear.",
+      "website": "https://example.com/neon-archive"
+    },
+    {
+      "name": "VALERIE PARIS",
+      "category": "Commercial Ready-To-Wear",
+      "logo": "https://i.pinimg.com/736x/eb/c7/59/ebc75906204a1224caa9ff5a77973f1f.jpg",
+      "description": "Global distribution framework delivering modern transit-centric wardrobe modules tailored explicitly for fast-paced international creative directors.",
+      "website": "https://example.com/valerie-paris"
+    },
+    {
+      "name": "STUDIO MONOLITH",
+      "category": "Creative Agency Node",
+      "logo": "https://i.pinimg.com/1200x/c6/ad/d7/c6add75c184055a2d2ab5ed671332f61.jpg",
+      "description": "A cross-disciplinary branding studio architectural center tracking high-concept spatial layouts, visual curation systems, and live runway media arrays.",
+      "website": "https://example.com/studio-monolith"
+    },
+    {
+      "name": "OBJECTS OF OBLIVION",
+      "category": "Digital Asset Hub",
+      "logo": "https://i.pinimg.com/736x/54/2f/fc/542ffc416f1dff942ac31e02209f3de6.jpg",
+      "description": "Independent cybernetic jewelry label producing high-contrast sterling silver industrial components and high-frequency lo-fi macro content modules.",
+      "website": "https://example.com/oblivion-objects"
+    }
+  ],
+  "castings": [
+    {
+      "id": 1,
+      "title": "Autumn/Winter Avant-Garde Editorial",
+      "brand": "NÉON ARCHIVE",
+      "type": "Editorial",
+      "location": "Paris, FR (Studio Monolith)",
+      "deadline": "2026-06-25",
+      "budget": "€1,800 / Day + Full Board",
+      "status": "Active",
+      "description": "A high-concept print editorial exploration focusing on extreme architectural volume, heavy structural drapery, and deconstructed tailoring. This project will be published in a leading independent global fashion monograph. Looking for highly expressive talent comfortable with strong directional posing, fluid movement, and extended studio sessions under harsh, high-contrast strobe arrays.",
+      "creative_direction": "Brutalist minimalism. Wardrobe layers emphasize heavy raw canvases, asymmetrical wool frameworks, and masked facial elements. Tone is intensely stark, solemn, and statuesque.",
+      "usage": "Exclusive Global Print Layout & Digital Display Node Node — 18 Month Archive Buyout.",
+      "production_dates": "August 12 — August 15, 2026",
+      "requirements": [
+        "Strong portfolio demonstrating advanced movement and sculptural posing capability.",
+        "Open to bold, directional hair modifications or temporary styling transformations.",
+        "Valid passport and immediate Schengen zone travel clearance required."
+      ],
+      "positions": [
+        {
+          "title": "Principal Presentation Model",
+          "count": 2,
+          "description": "Will anchor the primary 12-page spreads. Requires deep experience handling heavy, multi-layered outerwear garments without losing body posture lines."
+        },
+        {
+          "title": "Atmospheric Background Ensemble",
+          "count": 3,
+          "description": "Focuses on locked structural silhouettes, shadows, and architectural framing interactions in the background space."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Global Ready-to-Wear Cinema Campaign",
+      "brand": "VALERIE PARIS",
+      "type": "Commercial",
+      "location": "New York, NY (External Spatial Node)",
+      "deadline": "2026-06-08",
+      "budget": "$3,200 / Day + Travel Residuals",
+      "status": "Closing",
+      "description": "A cinematic commercial production capturing the speed and raw energy of dynamic metropolitan architecture. Moving through fluid street scenes, public subways, and concrete rooftops, this campaign demands high-energy natural movement, effortless street presence, and a modern, culturally relevant edge to debut across worldwide flagship stores and international digital displays.",
+      "creative_direction": "Hyper-realistic street motion. Stylized with technical windbreakers, oversized premium eyewear, and sleek leather goods. Lighting is ambient neon, rainy asphalt reflections, and high-frequency movement tracks.",
+      "usage": "All Digital Platforms, Connected TV Networks, and Global Flagship Retail In-Store Displays — 2 Year Term.",
+      "production_dates": "July 02 — July 07, 2026",
+      "requirements": [
+        "Natural, unforced urban movement style with authentic screen charisma.",
+        "Local to the New York Tri-State area or fully self-sufficient for travel accommodations.",
+        "Comfortable working long night shoots across varied outdoor city environments."
+      ],
+      "positions": [
+        {
+          "title": "Narrative Movement Lead",
+          "count": 1,
+          "description": "The central focal point of the video tracking. Follows a solo journey through the transit grid. High emphasis on expressive facial capture."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Spring/Summer Runway Matrix",
+      "brand": "STUDIO MONOLITH",
+      "type": "Runway",
+      "location": "Milan, IT (Spazio Brutalista)",
+      "deadline": "2026-07-15",
+      "budget": "€2,200 Total Flat Allocation",
+      "status": "Active",
+      "description": "Seeking runway talent for our highly anticipated Spring/Summer runway showcase. The collection features radical gender-fluid tailoring, transparent textiles, and heavy utilitarian accessories. The show structure bypasses traditional straight paths, opting instead for a winding architectural configuration built into an abandoned concrete factory warehouse grid.",
+      "creative_direction": "Uniform, synchronized motion. Pace is rapid, hard-edged, and completely unblinking. Bare, natural skin with stark industrial grooming aesthetics.",
+      "usage": "Live Public Stream Broadcast, Worldwide Press syndication, Photographic Archive Database access.",
+      "production_dates": "September 20 — September 23, 2026 (Includes Fittings)",
+      "requirements": [
+        "Confident, precise walk tailored for unconventional, multi-level concrete pathways.",
+        "Height specifications strictly optimized for sample patterns: 5'10\" to 6'2\".",
+        "Must be available for mandatory multi-day alignment, timing, and structural wardrobe fittings."
+      ],
+      "positions": [
+        {
+          "title": "Show Opener / Runway Lead",
+          "count": 1,
+          "description": "Sets the definitive stride pace and energetic tone for the entire production sequence. Must project intense gravity and command."
+        },
+        {
+          "title": "Runway Presentation Pool",
+          "count": 25,
+          "description": "Standard collection progression paths. Balanced representation showcasing diverse structural frame profiles."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Avant-Garde Accessory Capture Scope",
+      "brand": "OBJECTS OF OBLIVION",
+      "type": "UGC",
+      "location": "Remote Deployment (Digital Node)",
+      "deadline": "2026-06-18",
+      "budget": "$1,100 / Content Package",
+      "status": "Active",
+      "description": "Seeking self-directed digital creators to build raw, tactile, close-range user-generated content assets for a new line of brutalist silver jewelry and cybernetic eyewear. Selected talent will receive a custom package of pieces to film, photograph, and stylize in independent environments that match our minimal, lo-fi tech lifestyle look.",
+      "creative_direction": "Lo-fi luxury flash photography. Macro close-ups focusing on metallic textures, cold skin tones, and concrete backdrops. Shot using hand-held 4K devices with zero artificial soft-box lighting.",
+      "usage": "Paid Social Media Channels (Instagram/TikTok Matrix Ecosystem), Meta Ad Trackers — Perpetual Digital Distribution.",
+      "production_dates": "Self-Managed (Assets due to portal before July 10, 2026)",
+      "requirements": [
+        "Proven ability to deliver high-end, sharply focused 4K macro video files independently.",
+        "Access to hard, raw concrete, metallic, or industrial textures for background settings.",
+        "Clean, well-groomed aesthetic focusing on hands, profile lines, and architectural jaw geometry."
+      ],
+      "positions": [
+        {
+          "title": "Digital Sourcing Creator",
+          "count": 5,
+          "description": "Responsible for delivering 3 high-impact video variations and 5 high-contrast stills showcasing interaction with the provided jewelry pieces."
+        }
+      ]
+    }
+  ]
+}

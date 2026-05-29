@@ -1,0 +1,288 @@
+/* ==========================================================
+   HIGH-END EDITORIAL TALENT DIRECTORY SPECIFIC SUB-SYSTEM
+   ========================================================== */
+
+.directory-hero-header {
+  margin-bottom: 60px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 24px;
+}
+
+.directory-main-title {
+  text-align: left !important;
+  font-size: clamp(2.5rem, 5vw, var(--fs-display));
+  line-height: 1.05;
+}
+
+/* Minimalist Refinement Controls Architecture */
+.directory-filter-controls {
+  margin-bottom: 40px;
+  padding: 0 0 30px 0;
+  border-bottom: 1px solid var(--text-dark);
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-grid);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.filter-select {
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0px; /* Force premium architectural angles */
+  background-color: transparent;
+  font-size: var(--fs-body);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Inline architectural indicator replacing default stock browser arrows */
+.filter-group {
+  position: relative;
+}
+.filter-group::after {
+  content: "↓";
+  font-size: 10px;
+  position: absolute;
+  right: 5px;
+  bottom: 15px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.filter-select:hover,
+.filter-select:focus {
+  border-bottom-color: var(--text-dark);
+  outline: none;
+}
+
+/* Luxury Card & Matrix Grid Layout Structure */
+.talent-grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-grid) 30px;
+  padding: 20px 0 80px 0;
+}
+
+.talent-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text-dark);
+  outline: none;
+  group-interaction: active;
+}
+
+.talent-image-box {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--bg-neutral);
+  margin-bottom: 18px;
+}
+
+.talent-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Micro-Interaction Controls */
+.talent-action-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  padding: 30px 20px 20px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+}
+
+.indicator-text {
+  color: var(--text-light);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.indicator-arrow {
+  color: var(--text-light);
+  transform: translateX(-5px);
+  transition: var(--transition-smooth);
+}
+
+/* Cohesive Compound Hover State Tracking Elements */
+.talent-card:hover .talent-image-box img,
+.talent-card:focus .talent-image-box img {
+  transform: scale(1.04);
+}
+
+.talent-card:hover .talent-action-indicator,
+.talent-card:focus .talent-action-indicator {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.talent-card:hover .indicator-arrow {
+  transform: translateX(0);
+}
+
+/* Card Metadata Layout Elements */
+.talent-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-primary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.talent-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.talent-tier-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.meta-secondary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+
+.talent-role {
+  font-weight: 500;
+}
+
+.talent-location {
+  font-style: italic;
+}
+
+/* Empty Matching Optimization Element */
+.directory-empty-state {
+  grid-column: 1 / -1;
+  padding: 100px 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-color);
+}
+
+/* ==========================================================
+   FLUID CONTINUOUS RESPONSIVE VIEWPORT BREAKPOINTS
+   ========================================================== */
+
+@media (max-width: 1200px) {
+  .talent-grid-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .filter-group::after {
+    bottom: 12px;
+  }
+
+  .talent-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .directory-hero-header {
+    margin-bottom: 35px;
+  }
+}
+
+@media (max-width: 550px) {
+  .talent-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+
+  .talent-card-meta {
+    gap: 2px;
+  }
+
+  .meta-primary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .talent-name {
+    font-size: var(--fs-body);
+    width: 100%;
+  }
+
+  .talent-tier-badge {
+    font-size: 0.55rem;
+    padding: 1px 4px;
+  }
+
+  .meta-secondary-row {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.7rem;
+  }
+
+  /* Disables overlay translations for tactile touch screen parity */
+  .talent-action-indicator {
+    display: none !important;
+  }
+}
